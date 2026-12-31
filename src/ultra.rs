@@ -11,6 +11,7 @@ use std::ptr::{null, null_mut};
 use std::time::Instant;
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::Graphics::Gdi::*;
+use windows_sys::Win32::Graphics::Dwm::DwmFlush;
 use windows_sys::Win32::System::LibraryLoader::*;
 use windows_sys::Win32::System::Threading::*;
 use windows_sys::Win32::UI::HiDpi::*;
@@ -208,7 +209,7 @@ fn main() {
 
 fn guard(pid: u32) {
     unsafe {
-        let process = OpenProcess(SYNCHRONIZE, 0, pid);
+        let process = OpenProcess(PROCESS_SYNCHRONIZE, 0, pid);
         if !process.is_null() {
             WaitForSingleObject(process, INFINITE);
             CloseHandle(process);
