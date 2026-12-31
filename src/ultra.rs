@@ -138,7 +138,7 @@ fn main() {
             let scale = scale_at(at);
             let behind = eye.latest();
             let radius = (105.0 * scale).ceil() as i32 + 24;
-            eye.look(at.x - radius, at.y - radius, radius * 2, radius * 2, true);
+            eye.look(at.x - radius, at.y - radius, radius * 2, radius * 2, !glide.at_rest());
             if let Some(brightness) = behind.brightness(at.x + 8, at.y + 8, (20.0 * scale) as i32) {
                 dark = brightness < if dark { 140 } else { 115 };
             }
