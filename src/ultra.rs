@@ -8,6 +8,7 @@ use glide::{Glide, Input, feel};
 use overlay::{Eye, Overlay};
 use shape::{Artist, Look, ARROW, CROSS, GLASS, HAND, HELP, LOADER, MOVE, NO, RESIZE_NESW, RESIZE_NS, RESIZE_NWSE, RESIZE_WE, TEXT, UP};
 use std::ptr::{null, null_mut};
+use std::os::windows::process::CommandExt;
 use std::time::Instant;
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::Graphics::Gdi::*;
