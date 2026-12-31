@@ -27,19 +27,22 @@ jobs:
       - name: Test
         shell: msys2 {0}
         run: cargo test --target x86_64-pc-windows-gnu
-      - name: Build cursor and panel
+      - name: Build Glide Ultra
         shell: msys2 {0}
-        run: cargo build --release --target x86_64-pc-windows-gnu --bins
-      - name: Build installer
+        run: cargo build --release --target x86_64-pc-windows-gnu --bin GlideUltra
+      - name: Build installer and checksum
         shell: pwsh
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
           New-Item -ItemType Directory -Force release | Out-Null
-          & "$env:ProgramFiles (x86)\NSIS\makensis.exe" "-DVERSION=$version" installer/glide.nsi
+          & "${env:ProgramFiles (x86)}\NSIS\makensis.exe" "-DVERSION=$version" installer/glide-ultra.nsi
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash "release/GlideUltra_${version}_setup.exe" -Algorithm SHA256 | Format-List | Out-File release/SHA256.txt
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: glide-ultra-windows-installer-baseline
-          path: release/*_setup.exe
+          name: glide-ultra-windows-installer
+          path: |
+            release/GlideUltra_*_setup.exe
+            release/SHA256.txt
           if-no-files-found: error
