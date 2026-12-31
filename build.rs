@@ -1,5 +1,4 @@
-//! Puts the icon and version into both programs.
-
+//! Embeds the application icon and Windows version resource.
 use std::{env, fs, path::Path, process::Command};
 
 fn main() {
@@ -7,7 +6,12 @@ fn main() {
     let out = env::var("OUT_DIR").unwrap();
     let version = env::var("CARGO_PKG_VERSION").unwrap();
     let numbers = version.replace('.', ",");
-    let texts = [("ProductName", "Glide"), ("FileDescription", "Glide"), ("LegalCopyright", "MIT licence"), ("ProductVersion", &version)];
+    let texts = [
+        ("ProductName", "Glide Ultra"),
+        ("FileDescription", "Glide Ultra glass cursor"),
+        ("LegalCopyright", "MIT licence"),
+        ("ProductVersion", &version),
+    ];
     let texts: String = texts.iter().map(|(k, v)| format!("VALUE \"{k}\", \"{v}\"\n")).collect();
     let rc = format!(
         "1 ICON \"glide.ico\"\n1 VERSIONINFO\nFILEVERSION {numbers},0\nPRODUCTVERSION {numbers},0\nBEGIN\n\
@@ -16,8 +20,7 @@ fn main() {
     );
     fs::copy("assets/glide.ico", Path::new(&out).join("glide.ico")).unwrap();
     fs::write(Path::new(&out).join("glide.rc"), rc).unwrap();
-    // run inside the folder with bare names: windres breaks on spaces in paths
     let done = Command::new("windres").args(["glide.rc", "glide.o"]).current_dir(&out).status();
-    assert!(done.is_ok_and(|s| s.success()), "windres (part of MinGW) must be on the PATH");
+    assert!(done.is_ok_and(|s| s.success()), "windres (part of MinGW) must be on PATH");
     println!("cargo:rustc-link-arg-bins={out}/glide.o");
 }
