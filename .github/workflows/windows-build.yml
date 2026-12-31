@@ -25,11 +25,15 @@ jobs:
         shell: pwsh
         run: choco install nsis --no-progress -y
       - name: Test
-        shell: msys2 {0}
-        run: cargo test --target x86_64-pc-windows-gnu
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
+          cargo test --target x86_64-pc-windows-gnu
       - name: Build Glide Ultra
-        shell: msys2 {0}
-        run: cargo build --release --target x86_64-pc-windows-gnu --bin GlideUltra
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
+          cargo build --release --target x86_64-pc-windows-gnu --bin GlideUltra
       - name: Build installer and checksum
         shell: pwsh
         run: |
